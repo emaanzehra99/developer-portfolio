@@ -420,3 +420,50 @@
   display: block;
   margin-top: 22px;
 }
+
+
+/* =========================================
+   MOBILE HERO — PREVENT HEADING CLIPPING
+========================================= */
+
+@media (max-width: 760px) {
+    .hero-section {
+        overflow: visible;
+    }
+
+    .hero-copy {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .hero-heading {
+        max-width: 100%;
+        overflow: visible;
+        padding-right: 8px;
+    }
+
+    .hero-heading .marker-word {
+        max-width: 100%;
+        letter-spacing: 0;
+        margin-inline: 0;
+        padding-inline: 3px;
+        transform: rotate(-0.5deg);
+    }
+
+    .hero-heading .burgundy-word {
+        letter-spacing: 0;
+        transform: translateY(5px) rotate(0.3deg);
+    }
+}
+
+@media (max-width: 390px) {
+    .hero-heading {
+        font-size: clamp(35px, 9.2vw, 40px);
+    }
+
+    .hero-heading .marker-word {
+        font-size: 1em;
+        letter-spacing: -0.015em;
+        padding-right: 5px;
+    }
+}
