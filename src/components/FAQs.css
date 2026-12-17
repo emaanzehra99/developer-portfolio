@@ -1,0 +1,667 @@
+
+/* =================================
+   FAQ SECTION
+================================= */
+
+.faqs-section {
+  position: relative;
+  width: 100%;
+  padding: 110px 0 90px;
+  background: transparent;
+  color: var(--ink, #241d1b);
+  overflow: hidden;
+}
+
+.faqs-inner {
+  position: relative;
+  width: min(100% - 110px, 1280px);
+  margin: 0 auto;
+}
+
+/* =================================
+   HEADING
+================================= */
+
+.faqs-heading {
+  position: relative;
+  margin-bottom: 85px;
+}
+
+.faqs-heading-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 14px;
+  margin-bottom: 38px;
+  border-bottom: 1px solid rgba(97, 7, 9, 0.25);
+  color: var(--muted-ink, #71645d);
+  font: 700 9px "Poppins", sans-serif;
+  letter-spacing: 1.7px;
+}
+
+.faqs-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--burgundy, #610709);
+  font: 700 10px "Poppins", sans-serif;
+  letter-spacing: 2px;
+}
+
+.faqs-eyebrow span {
+  font-size: 17px;
+  animation: faqDoodleBreath 5s ease-in-out infinite;
+}
+
+.faqs-heading h2 {
+  margin: 0;
+  font: 800 clamp(55px, 8vw, 105px)/0.93 "Poppins", sans-serif;
+  letter-spacing: -5px;
+  color: var(--ink, #241d1b);
+}
+
+.faqs-heading h2 span {
+  color: var(--burgundy, #610709);
+}
+
+.faqs-intro-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: 520px;
+  margin-top: 25px;
+}
+
+.faqs-intro-bottom p {
+  margin: 0;
+  color: var(--muted-ink, #71645d);
+  font: 400 13px/1.9 "Poppins", sans-serif;
+}
+
+.faqs-heading-arrow {
+  color: var(--burgundy, #610709);
+  font: 50px "Edu VIC WA NT Hand", cursive;
+  transform: rotate(-12deg);
+  animation: faqDoodleBreath 6s ease-in-out infinite;
+}
+
+/* =================================
+   MAIN EDITORIAL SPREAD
+================================= */
+
+.faqs-spread {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.8fr);
+  gap: clamp(35px, 7vw, 100px);
+  align-items: start;
+}
+
+/* =================================
+   LEFT SIDEBAR
+================================= */
+
+.faqs-sidebar {
+  position: sticky;
+  top: 125px;
+  min-height: 340px;
+  padding-top: 12px;
+}
+
+.faqs-sidebar-index {
+  display: inline-block;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--burgundy, #610709);
+  color: var(--burgundy, #610709);
+  font: 700 9px "Poppins", sans-serif;
+  letter-spacing: 1.8px;
+}
+
+.faqs-sidebar-note {
+  max-width: 230px;
+  margin: 25px 0 0;
+  color: var(--ink, #241d1b);
+  font: 400 23px/1.55 "Edu VIC WA NT Hand", cursive;
+  transform: rotate(-2deg);
+}
+
+.faqs-sidebar-doodle {
+  width: 150px;
+  margin: 30px 0 0 15px;
+  color: var(--burgundy, #610709);
+  animation: faqDoodleBreath 7s ease-in-out infinite;
+}
+
+.faqs-sidebar-footnote {
+  display: block;
+  margin-top: 35px;
+  color: var(--muted-ink, #71645d);
+  font: 700 8px "Poppins", sans-serif;
+  letter-spacing: 1.4px;
+}
+
+/* =================================
+   QUESTION LIST
+================================= */
+
+.faqs-list {
+  min-width: 0;
+}
+
+.faqs-list-topline,
+.faqs-list-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--muted-ink, #71645d);
+  font: 700 9px "Poppins", sans-serif;
+  letter-spacing: 1.5px;
+}
+
+.faqs-list-topline {
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(97, 7, 9, 0.25);
+}
+
+.faq-item {
+  position: relative;
+  border-bottom: 1px solid rgba(97, 7, 9, 0.22);
+}
+
+.faq-question {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr) 35px;
+  align-items: center;
+  width: 100%;
+  min-height: 82px;
+  padding: 16px 4px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink, #241d1b);
+  font-family: "Poppins", sans-serif;
+}
+
+.faq-question-number {
+  color: var(--burgundy, #610709);
+  font: 700 10px "Poppins", sans-serif;
+  letter-spacing: 1px;
+}
+
+.faq-question-text {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 600;
+  line-height: 1.65;
+  transition: color 300ms ease, transform 350ms ease;
+}
+
+.faq-toggle {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(97, 7, 9, 0.35);
+  border-radius: 50%;
+  color: var(--burgundy, #610709);
+  font: 400 21px "Poppins", sans-serif;
+  transition: transform 350ms ease, background 350ms ease, color 350ms ease;
+}
+
+.faq-question-circle {
+  position: absolute;
+  z-index: 0;
+  left: 38px;
+  top: 50%;
+  width: min(78%, 560px);
+  height: 48px;
+  border: 1.5px solid var(--burgundy, #610709);
+  border-radius: 48% 52% 45% 55%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) rotate(-1deg) scaleX(0.7);
+  transition: opacity 300ms ease, transform 500ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.faq-item.is-open .faq-question-circle {
+  opacity: 0.65;
+  transform: translateY(-50%) rotate(-1deg) scaleX(1);
+}
+
+.faq-item.is-open .faq-question-text {
+  color: var(--burgundy, #610709);
+  transform: translateX(3px);
+}
+
+.faq-item.is-open .faq-toggle {
+  background: var(--burgundy, #610709);
+  color: #fffaf3;
+  transform: rotate(180deg);
+}
+
+/* =================================
+   ANSWER REVEAL
+================================= */
+
+.faq-answer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 550ms cubic-bezier(.2, .75, .25, 1);
+}
+
+.faq-item.is-open .faq-answer-wrap {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer {
+  min-height: 0;
+  overflow: hidden;
+  margin-left: 45px;
+  padding: 0 25px 0 20px;
+  border-left: 2px solid rgba(97, 7, 9, 0.3);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 400ms ease,
+    transform 500ms cubic-bezier(.2, .75, .25, 1),
+    padding 500ms ease;
+}
+
+.faq-item.is-open .faq-answer {
+  padding-top: 8px;
+  padding-bottom: 25px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.faq-answer-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 13px;
+  color: var(--burgundy, #610709);
+  font: 700 9px "Poppins", sans-serif;
+  letter-spacing: 1.5px;
+}
+
+.faq-answer-label span {
+  font: 20px "Edu VIC WA NT Hand", cursive;
+}
+
+.faq-answer p {
+  max-width: 570px;
+  margin: 0;
+  color: var(--muted-ink, #71645d);
+  font: 400 13px/2 "Poppins", sans-serif;
+}
+
+.faq-answer-signature {
+  display: block;
+  margin-top: 17px;
+  color: var(--burgundy, #610709);
+  font: 400 17px "Edu VIC WA NT Hand", cursive;
+  text-align: right;
+}
+
+/* =================================
+   CONTACT ENDING
+================================= */
+
+.faqs-contact {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 110px;
+  padding: 35px 40px;
+  border-top: 1px solid rgba(97, 7, 9, 0.3);
+  border-bottom: 1px solid rgba(97, 7, 9, 0.3);
+}
+
+.faqs-contact-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.faqs-contact-eyebrow {
+  color: var(--burgundy, #610709);
+  font: 700 9px "Poppins", sans-serif;
+  letter-spacing: 1.8px;
+}
+
+.faqs-contact h3 {
+  margin: 13px 0 10px;
+  color: var(--ink, #241d1b);
+  font: 700 clamp(28px, 4vw, 45px)/1.15 "Poppins", sans-serif;
+  letter-spacing: -1.5px;
+}
+
+.faqs-contact-copy p {
+  max-width: 410px;
+  margin: 0;
+  color: var(--muted-ink, #71645d);
+  font: 400 12px/1.9 "Poppins", sans-serif;
+}
+
+.faqs-contact-link {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  min-width: 190px;
+  text-decoration: none;
+}
+
+.faqs-contact-doodle {
+  position: absolute;
+  right: 22%;
+  top: 12px;
+  color: var(--burgundy, #610709);
+  font: 40px "Edu VIC WA NT Hand", cursive;
+  animation: faqDoodleBreath 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.faqs-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 30px;
+  color: var(--muted-ink, #71645d);
+  font: 700 8px "Poppins", sans-serif;
+  letter-spacing: 1.4px;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes faqDoodleBreath {
+  0%, 100% {
+    opacity: 0.65;
+    scale: 1;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.1;
+  }
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 900px) {
+  .faqs-inner {
+    width: min(100% - 70px, 780px);
+  }
+
+  .faqs-section {
+    padding: 90px 0 75px;
+  }
+
+  .faqs-spread {
+    grid-template-columns: minmax(145px, 0.6fr) minmax(0, 1.8fr);
+    gap: 35px;
+  }
+
+  .faqs-sidebar-note {
+    font-size: 20px;
+  }
+
+  .faqs-heading {
+    margin-bottom: 65px;
+  }
+
+  .faqs-contact {
+    margin-top: 80px;
+    padding: 30px 20px;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 620px) {
+  .faqs-section {
+    padding: 75px 0 60px;
+  }
+
+  .faqs-inner {
+    width: calc(100% - 42px);
+  }
+
+  .faqs-heading {
+    margin-bottom: 48px;
+  }
+
+  .faqs-heading-meta {
+    font-size: 7px;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+  }
+
+  .faqs-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+
+  .faqs-heading h2 {
+    font-size: clamp(47px, 12vw, 70px);
+    letter-spacing: -3px;
+  }
+
+  .faqs-intro-bottom p {
+    font-size: 11px;
+  }
+
+  .faqs-heading-arrow {
+    font-size: 40px;
+  }
+
+  .faqs-spread {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .faqs-sidebar {
+    position: relative;
+    top: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .faqs-sidebar-index {
+    grid-column: 1 / -1;
+    width: fit-content;
+  }
+
+  .faqs-sidebar-note {
+    max-width: 270px;
+    margin: 8px 0;
+    font-size: 19px;
+  }
+
+  .faqs-sidebar-doodle {
+    width: 90px;
+    margin: 0;
+  }
+
+  .faqs-sidebar-footnote {
+    grid-column: 1 / -1;
+    margin-top: 5px;
+    font-size: 7px;
+  }
+
+  .faqs-list-topline,
+  .faqs-list-bottom {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .faq-question {
+    grid-template-columns: 34px minmax(0, 1fr) 30px;
+    min-height: 75px;
+    padding: 14px 0;
+  }
+
+  .faq-question-number {
+    font-size: 9px;
+  }
+
+  .faq-question-text {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .faq-toggle {
+    width: 27px;
+    height: 27px;
+    font-size: 19px;
+  }
+
+  .faq-question-circle {
+    left: 28px;
+    width: calc(100% - 60px);
+    height: 43px;
+  }
+
+  .faq-answer {
+    margin-left: 34px;
+    padding-left: 15px;
+    padding-right: 5px;
+  }
+
+  .faq-answer p {
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  .faqs-contact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    margin-top: 65px;
+    padding: 30px 5px;
+  }
+
+  .faqs-contact h3 {
+    font-size: 35px;
+  }
+
+  .faqs-contact-copy p {
+    font-size: 11px;
+  }
+
+  .faqs-contact-link {
+    min-width: 175px;
+  }
+
+  .faqs-contact-doodle {
+    right: 15px;
+    top: 30px;
+    font-size: 30px;
+  }
+
+  .faqs-footer {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 7px;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 380px) {
+  .faqs-inner {
+    width: calc(100% - 32px);
+  }
+
+  .faqs-heading h2 {
+    font-size: 46px;
+  }
+
+  .faqs-heading-meta {
+    font-size: 6px;
+  }
+
+  .faq-question {
+    grid-template-columns: 29px minmax(0, 1fr) 27px;
+  }
+
+  .faq-question-text {
+    font-size: 12px;
+  }
+
+  .faq-answer {
+    margin-left: 29px;
+  }
+
+  .faqs-list-topline,
+  .faqs-list-bottom {
+    font-size: 6px;
+  }
+}
+
+/* =================================
+   DARK MODE
+================================= */
+
+[data-theme="dark"] .faqs-heading h2,
+[data-theme="dark"] .faqs-contact h3,
+[data-theme="dark"] .faq-question {
+  color: var(--ink, #f4ece4);
+}
+
+[data-theme="dark"] .faq-answer p,
+[data-theme="dark"] .faqs-sidebar-note {
+  color: var(--muted-ink, #c6b8ae);
+}
+
+[data-theme="dark"] .faq-toggle {
+  border-color: rgba(220, 170, 160, 0.45);
+}
+
+[data-theme="dark"] .faq-item.is-open .faq-toggle {
+  background: var(--burgundy, #610709);
+  color: #fff;
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+.faq-question:focus-visible {
+  outline: 2px dashed var(--burgundy, #610709);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faqs-section *,
+  .faqs-section *::before,
+  .faqs-section *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+

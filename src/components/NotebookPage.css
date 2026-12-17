@@ -1,0 +1,237 @@
+
+.notebook-page {
+  --paper: #f8f3e9;
+  --paper-line: rgba(97, 7, 9, 0.075);
+  --ink: #211d1b;
+  --binding-back:  #c8b9a5;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  overflow: clip;
+  color: var(--ink);
+
+  background-color: var(--paper);
+  background-image:
+  linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 30px,
+    rgba(97, 7, 9, 0.14) 31px,
+    transparent 32px
+  );
+  background-size: 100% 32px;
+}
+
+/* Dark mode */
+[data-theme="dark"] .notebook-page {
+  --paper: #211d1d;
+  --paper-line: rgba(220, 170, 160, 0.09);
+  --ink: #f4eadd;
+  --binding-back:  #302522;
+  background-image:
+  linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 30px,
+    rgba(220, 170, 160, 0.17) 31px,
+    transparent 32px
+  );
+}
+
+.notebook-binding {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 58px;
+  pointer-events: none;
+
+  /* Same paper, not a separate beige strip */
+  background: var(--paper);
+
+  /* Subtle indentation where the binding meets the page */
+  box-shadow:
+    inset -5px 0 8px -7px rgba(55, 39, 26, .35);
+
+  border-right: 1px solid rgba(90, 70, 55, .12);
+}
+
+/* Evenly spaced holes down the page */
+.binding-holes {
+  position: absolute;
+  top: 23px;
+  bottom: 23px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.binding-hole {
+  position: relative;
+  display: block;
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+
+   background:
+    radial-gradient(
+      circle at 50% 50%,
+      #29231e 0%,
+      #332c25 55%,
+      #40372e 67%,
+      transparent 70%
+    );
+
+      box-shadow:
+    inset 2px 2px 4px rgba(0, 0, 0, .55),
+    inset -1px -1px 2px rgba(255, 255, 255, .12),
+    0 1px 0 rgba(255, 255, 255, .7),
+    0 -1px 1px rgba(80, 60, 40, .18);
+}
+
+.binding-hole::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(113, 91, 68, .35);
+  transform: rotate(-8deg) scale(.97);
+  pointer-events: none;
+}
+
+.binding-hole::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, .4),
+    0 1px 1px rgba(255, 255, 255, .12);
+  pointer-events: none;
+}
+
+.notebook-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  margin-left: 58px;
+}
+
+/* Dark-mode hole shading */
+[data-theme="dark"] .binding-hole {
+   background:
+    radial-gradient(
+      circle at 50% 50%,
+      #080706 0%,
+      #100d0b 57%,
+      #1a1411 68%,
+      transparent 71%
+    );
+
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, .9),
+    inset -1px -1px 2px rgba(255, 255, 255, .08),
+    0 1px 0 rgba(255, 255, 255, .12),
+    0 -1px 1px rgba(0, 0, 0, .4);
+}
+
+[data-theme="dark"] .binding-hole::before {
+  border-color: rgba(220, 190, 165, .2);
+}
+
+@media (max-width: 700px) {
+  .notebook-binding {
+    width: 36px;
+  }
+
+  .binding-hole {
+    width: 13px;
+    height: 13px;
+    flex-basis: 13px;
+  }
+
+  .notebook-content {
+    margin-left: 36px;
+  }
+
+  .binding-holes {
+    top: 18px;
+    bottom: 18px;
+  }
+}
+
+.binding-hole {
+  position: relative;
+  display: block;
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+
+  /* Dark surface visible through the punched paper */
+  background:
+    radial-gradient(
+      circle at 48% 45%,
+      #17130f 0%,
+      #211b16 52%,
+      #30271f 68%,
+      transparent 72%
+    );
+
+  /* Recessed centre and raised paper edge */
+  box-shadow:
+    inset 2px 2px 4px rgba(0, 0, 0, .75),
+    inset -1px -1px 2px rgba(255, 255, 255, .12),
+    0 1px 1px rgba(255, 255, 255, .75);
+}
+
+/* The slightly lifted edge of the punched paper */
+.binding-hole::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid rgba(180, 163, 139, .55);
+  transform: rotate(-7deg) scale(.96);
+  pointer-events: none;
+}
+
+/* Inner paper indentation */
+.binding-hole::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .65);
+  pointer-events: none;
+}
+
+/* Dark mode */
+[data-theme="dark"] .binding-hole {
+ background:
+  radial-gradient(
+    circle at 48% 43%,
+    #302820 0%,
+    #393027 48%,
+    #514536 68%,
+    #756653 76%,
+    transparent 78%
+  );
+
+box-shadow:
+  inset 2px 2px 4px rgba(20, 15, 10, .55),
+  inset -1px -1px 2px rgba(255, 255, 255, .15),
+  0 1px 2px rgba(255, 255, 255, .65);
+}
+
+[data-theme="dark"] .binding-hole::before {
+  border-color: rgba(220, 190, 165, .2);
+}

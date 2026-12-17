@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Edu+VIC+WA+NT+Hand:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  font-family: "Edu VIC WA NT Hand", cursive;
+
+  --paper: #F5EFDF;
+  --paper-shadow: #EAE1CF;
+  --ink: #24211F;
+  --burgundy: #610709;
+  --pencil-line: #D8CBB5;
+  --pencil: #8C8172;
+
+  --notebook-rule: rgba(97, 7, 9, 0.075);
+
+  --binding-hole: #C9BBA5;
+  --binding-hole-edge: #AFA18B;
+
+  --spring-dark: #68645E;
+  --spring-light: #B9B2A7;
+
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+[data-theme="dark"] {
+  --paper: #211E1C;
+  --paper-shadow: #302925;
+  --ink: #F5EFDF;
+  --burgundy: #C66B70;
+  --pencil-line: #51463E;
+  --pencil: #A69A8C;
+
+  --notebook-rule: rgba(203, 119, 123, 0.13);
+
+  --binding-hole: #413832;
+  --binding-hole-edge: #64574C;
+
+  --spring-dark: #827A70;
+  --spring-light: #B4AA9D;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: var(--burgundy);
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.handwritten {
+  font-family: "Edu VIC WA NT Hand", cursive;
+  letter-spacing: -0.045em;
+  word-spacing: -0.08em;
+  font-weight: 600;
+}

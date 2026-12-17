@@ -1,0 +1,879 @@
+
+/* ==========================================
+   SERVICES — EDITORIAL STUDIO WALL
+========================================== */
+
+.services-section {
+  position: relative;
+  width: 100%;
+  padding: 110px 0 85px;
+  overflow: hidden;
+  background: var(--paper, #f7f2e9);
+  color: var(--ink, #211c1a);
+}
+
+.services-inner {
+  width: min(100% - 110px, 1280px);
+  margin: 0 auto;
+}
+
+/* ==========================================
+   HEADING
+========================================== */
+
+.services-heading {
+  position: relative;
+  margin-bottom: 65px;
+}
+
+.services-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: var(--burgundy, #610709);
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+}
+
+.services-eyebrow span {
+  font-size: 15px;
+  animation: servicesDoodle 7s ease-in-out infinite;
+}
+
+.services-heading h2 {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(48px, 7vw, 86px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -4px;
+}
+
+.services-heading h2 span {
+  color: var(--burgundy, #610709);
+}
+
+.services-heading > p {
+  margin: 22px 0 0;
+  color: #76615a;
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.services-heading-doodle {
+  position: absolute;
+  left: min(48%, 510px);
+  bottom: 3px;
+  color: var(--burgundy, #610709);
+  font-size: 38px;
+  animation: doodleFloat 6s ease-in-out infinite;
+}
+
+/* ==========================================
+   SERVICES WALL
+========================================== */
+
+.services-wall {
+  position: relative;
+  padding: 35px 15px 25px;
+}
+
+.services-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(35px, 6vw, 85px);
+  row-gap: 65px;
+  align-items: center;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   SERVICE CARD
+========================================== */
+
+.service-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+  border-radius: 3px;
+  transform: rotate(var(--card-rotation, 0deg));
+  animation: cardBreathing 8s ease-in-out infinite;
+  animation-delay: calc(var(--card-index) * -1.7s);
+  transition:
+    transform 600ms cubic-bezier(.2, .8, .2, 1),
+    filter 600ms ease;
+  cursor: default;
+}
+
+.service-card-web {
+  --card-rotation: -1.5deg;
+}
+
+.service-card-ai {
+  --card-rotation: 1.6deg;
+}
+
+.service-card-copy {
+  --card-rotation: 1.2deg;
+}
+
+.service-card-creative {
+  --card-rotation: -1.3deg;
+}
+
+@keyframes cardBreathing {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+.service-card-paper {
+  position: relative;
+  z-index: 2;
+  min-height: 325px;
+  padding: clamp(23px, 3vw, 37px);
+  overflow: visible;
+  background: #f0e5d7;
+  border: 1px solid rgba(97, 7, 9, 0.09);
+  border-radius: 3px;
+  box-shadow:
+    0 5px 10px rgba(49, 34, 26, 0.045),
+    0 17px 32px rgba(49, 34, 26, 0.075);
+  transition:
+    background 500ms ease,
+    box-shadow 600ms ease,
+    transform 600ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.service-card-ai .service-card-paper {
+  background: #e8d9d5;
+}
+
+.service-card-copy .service-card-paper {
+  background: #e7e5dc;
+}
+
+.service-card-creative .service-card-paper {
+  background: #e9ddd0;
+}
+
+/* SUBTLE PAPER TEXTURE */
+
+.service-card-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.3;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      rgba(97, 7, 9, 0.018) 1px,
+      transparent 2px,
+      transparent 5px
+    );
+}
+
+/* CURSOR FOLLOWING GLOW */
+
+.service-card-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    190px circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, 0.56),
+    rgba(255, 255, 255, 0.15) 42%,
+    transparent 75%
+  );
+  transition: opacity 350ms ease;
+}
+
+.service-card:hover .service-card-paper::after {
+  opacity: 1;
+}
+
+/* CARD SHADOW */
+
+.service-card-shadow {
+  position: absolute;
+  z-index: 1;
+  inset: 9px -8px -9px 8px;
+  background: rgba(67, 44, 35, 0.1);
+  filter: blur(9px);
+  transition:
+    transform 600ms ease,
+    opacity 600ms ease;
+}
+
+/* ==========================================
+   CARD HOVER
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover {
+    z-index: 5;
+    animation-play-state: paused;
+    transform: translateY(-11px) rotate(0deg) scale(1.025);
+  }
+
+  .service-card:hover .service-card-paper {
+    box-shadow:
+      0 12px 20px rgba(49, 34, 26, 0.07),
+      0 25px 45px rgba(49, 34, 26, 0.13);
+  }
+
+  .service-card:hover .service-card-shadow {
+    transform: translate(5px, 8px);
+    opacity: 0.65;
+  }
+
+  .service-card:hover .service-card-doodle {
+    transform: rotate(28deg) scale(1.18);
+  }
+
+  .service-card:hover .service-card-arrow {
+    transform: translate(4px, -4px);
+  }
+
+  .service-card:hover .service-card-note {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-5deg);
+  }
+
+  .service-card:hover .service-card-details {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .service-card:hover .service-card-rule {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   CARD CONTENT
+========================================== */
+
+.service-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 29px;
+}
+
+.service-number {
+  color: var(--burgundy, #610709);
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.service-card-doodle {
+  display: inline-block;
+  color: var(--burgundy, #610709);
+  font-size: 27px;
+  transform-origin: center;
+  animation: servicesDoodle 7s ease-in-out infinite;
+  transition: transform 500ms ease;
+}
+
+.service-card-ai .service-card-doodle {
+  animation-delay: -2s;
+}
+
+.service-card-copy .service-card-doodle {
+  animation-delay: -4s;
+}
+
+.service-card-creative .service-card-doodle {
+  animation-delay: -6s;
+}
+
+@keyframes servicesDoodle {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-5px) rotate(9deg);
+  }
+}
+
+.service-card h3 {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  margin: 0;
+  color: #292321;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(19px, 2.3vw, 27px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.service-card-intro {
+  position: relative;
+  z-index: 1;
+  margin: 13px 0 22px;
+  color: #725c51;
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.service-card-rule {
+  display: block;
+  width: 65%;
+  height: 1px;
+  background: rgba(97, 7, 9, 0.27);
+  transition: width 550ms cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ==========================================
+   HIDDEN DETAILS
+========================================== */
+
+.service-card-details {
+  position: relative;
+  z-index: 1;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    max-height 650ms ease,
+    opacity 450ms ease,
+    transform 500ms ease;
+}
+
+.service-description {
+  margin: 20px 0 16px;
+  color: #65544a;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.service-card-details ul {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.service-card-details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #4e413a;
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.service-card-details li span {
+  flex-shrink: 0;
+  color: var(--burgundy, #610709);
+  font-weight: 700;
+}
+
+/* CARD BOTTOM */
+
+.service-card-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.service-card-tag {
+  color: var(--burgundy, #610709);
+  font-family: "Poppins", sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.service-card-arrow {
+  display: inline-block;
+  color: var(--burgundy, #610709);
+  font-size: 21px;
+  transition: transform 400ms ease;
+}
+
+/* FLOATING HANDWRITTEN NOTE */
+
+.service-card-note {
+  position: absolute;
+  z-index: 5;
+  top: -21px;
+  right: -24px;
+  padding: 10px 13px;
+  color: #6b2928;
+  background: #f5dcd0;
+  box-shadow: 0 6px 15px rgba(52, 33, 27, 0.13);
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 15px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(16px, 15px) rotate(7deg);
+  pointer-events: none;
+  transition:
+    opacity 350ms ease,
+    transform 600ms cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ==========================================
+   WALL DOODLES
+========================================== */
+
+.wall-doodle {
+  position: absolute;
+  z-index: 1;
+  color: var(--burgundy, #610709);
+  pointer-events: none;
+  animation: doodleFloat 7s ease-in-out infinite;
+}
+
+.wall-doodle-one {
+  top: 1%;
+  left: 2%;
+  font-size: 27px;
+}
+
+.wall-doodle-two {
+  top: 46%;
+  right: 0;
+  font-size: 37px;
+  animation-delay: -2s;
+}
+
+.wall-doodle-three {
+  bottom: 1%;
+  left: 48%;
+  font-size: 25px;
+  animation-delay: -4s;
+}
+
+@keyframes doodleFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-7deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(8deg);
+  }
+}
+
+/* WALL CAPTION */
+
+.services-wall-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  max-width: 1040px;
+  margin: 55px auto 0;
+  padding-top: 13px;
+  border-top: 1px solid rgba(97, 7, 9, 0.23);
+  color: rgba(97, 7, 9, 0.68);
+  font-family: "Poppins", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+}
+
+/* ==========================================
+   CTA
+   Reuses the existing Navbar .nav-cta styles
+========================================== */
+
+.services-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+  margin-top: 65px;
+  padding: 35px 5px;
+}
+
+.services-cta-copy > span {
+  color: var(--burgundy, #610709);
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.services-cta-copy h3 {
+  margin: 9px 0 7px;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(26px, 3vw, 37px);
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.services-cta-copy p {
+  max-width: 480px;
+  margin: 0;
+  color: #76615a;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.services-contact-link {
+  flex-shrink: 0;
+  width: fit-content;
+}
+
+@media (min-width: 901px) {
+  .services-contact-link {
+    min-width: 220px;
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.services-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(97, 7, 9, 0.28);
+  color: rgba(97, 7, 9, 0.7);
+  font-family: "Poppins", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   DARK THEME
+========================================== */
+
+[data-theme="dark"] .services-section {
+  background: var(--paper, #211d1c);
+  color: #f4ede4;
+}
+
+[data-theme="dark"] .services-heading > p,
+[data-theme="dark"] .services-cta-copy p {
+  color: #c3aaa1;
+}
+
+[data-theme="dark"] .service-card-paper {
+  background: #38302e;
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="dark"] .service-card-ai .service-card-paper {
+  background: #403332;
+}
+
+[data-theme="dark"] .service-card-copy .service-card-paper {
+  background: #373831;
+}
+
+[data-theme="dark"] .service-card-creative .service-card-paper {
+  background: #41352f;
+}
+
+[data-theme="dark"] .service-card h3,
+[data-theme="dark"] .service-description,
+[data-theme="dark"] .service-card-details li {
+  color: #f1e9df;
+}
+
+[data-theme="dark"] .service-card-intro {
+  color: #d6b6ad;
+}
+
+[data-theme="dark"] .service-card-note {
+  background: #573638;
+  color: #f8e8dc;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+  .services-inner {
+    width: calc(100% - 70px);
+  }
+
+  .services-section {
+    padding: 90px 0 75px;
+  }
+
+  .services-heading {
+    margin-bottom: 50px;
+  }
+
+  .services-grid {
+    column-gap: 35px;
+    row-gap: 50px;
+  }
+
+  .service-card-paper {
+    min-height: 320px;
+    padding: 25px;
+  }
+
+  .service-card h3 {
+    font-size: 21px;
+  }
+
+  .services-cta {
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 620px) {
+  .services-section {
+    padding: 75px 0 65px;
+  }
+
+  .services-inner {
+    width: calc(100% - 38px);
+  }
+
+  .services-heading {
+    margin-bottom: 35px;
+  }
+
+  .services-heading h2 {
+    font-size: clamp(43px, 11.5vw, 62px);
+    letter-spacing: -2.5px;
+  }
+
+  .services-heading > p {
+    font-size: 17px;
+  }
+
+  .services-heading-doodle {
+    left: auto;
+    right: 8px;
+    bottom: -14px;
+    font-size: 28px;
+  }
+
+  .services-wall {
+    padding: 20px 7px 10px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    max-width: 440px;
+  }
+
+  .service-card {
+    animation-duration: 9s;
+  }
+
+  .service-card-paper {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .service-card-top {
+    margin-bottom: 22px;
+  }
+
+  .service-card h3 {
+    font-size: clamp(21px, 6vw, 26px);
+  }
+
+  .service-card-intro {
+    font-size: 18px;
+  }
+
+  /* Details stay visible on mobile */
+
+  .service-card-details {
+    max-height: 500px;
+    opacity: 1;
+    overflow: visible;
+    transform: none;
+  }
+
+  .service-description {
+    margin-top: 20px;
+    font-size: 11px;
+  }
+
+  .service-card-details li {
+    font-size: 10px;
+  }
+
+  .service-card-rule {
+    width: 100%;
+  }
+
+  .service-card-note {
+    top: -15px;
+    right: 7px;
+    opacity: 1;
+    font-size: 13px;
+    transform: rotate(-4deg);
+  }
+
+  .service-card-bottom {
+    margin-top: 23px;
+  }
+
+  .wall-doodle-one {
+    top: 0;
+    left: 0;
+    font-size: 20px;
+  }
+
+  .wall-doodle-two {
+    right: -2px;
+    font-size: 26px;
+  }
+
+  .wall-doodle-three {
+    display: none;
+  }
+
+  .services-wall-caption {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 40px;
+    font-size: 7px;
+  }
+
+  .services-cta {
+    flex-direction: column;
+    gap: 23px;
+    margin-top: 35px;
+    padding: 25px 0 30px;
+  }
+
+  .services-cta-copy h3 {
+    font-size: 29px;
+  }
+
+  .services-cta-copy p {
+    font-size: 11px;
+  }
+
+  .services-contact-link {
+    width: fit-content;
+  }
+
+  .services-footer {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 7px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .services-inner {
+    width: calc(100% - 30px);
+  }
+
+  .service-card-paper {
+    padding: 21px;
+  }
+
+  .service-card h3 {
+    font-size: 19px;
+  }
+
+  .service-card-intro {
+    font-size: 16px;
+  }
+
+  .service-card-note {
+    right: 4px;
+    font-size: 12px;
+  }
+
+  .service-card-tag {
+    font-size: 7px;
+  }
+}
+
+/* ==========================================
+   TOUCH DEVICES
+========================================== */
+
+@media (hover: none), (pointer: coarse) {
+  .service-card-paper::after {
+    display: none;
+  }
+
+  .service-card {
+    animation-duration: 10s;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card-doodle,
+  .services-eyebrow span,
+  .wall-doodle,
+  .services-heading-doodle {
+    animation: none !important;
+  }
+
+  .service-card,
+  .service-card-paper,
+  .service-card-details,
+  .service-card-note,
+  .service-card-arrow {
+    transition: none !important;
+  }
+}
+
+.services-section {
+  background: transparent;
+}

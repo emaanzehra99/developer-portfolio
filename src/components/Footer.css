@@ -1,0 +1,253 @@
+
+.site-footer {
+  position: relative;
+  width: 100%;
+  padding: 65px 0 35px;
+  background: transparent;
+  color: var(--ink, #241d1b);
+}
+
+.footer-inner {
+  width: min(100% - 110px, 1280px);
+  margin: 0 auto;
+}
+
+/* TOP LINE */
+
+.footer-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(97, 7, 9, 0.28);
+  color: var(--muted-ink, #71645d);
+  font: 700 9px "Poppins", sans-serif;
+  letter-spacing: 1.8px;
+}
+
+/* MAIN */
+
+.footer-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 35px;
+  padding: 75px 0 65px;
+}
+
+.footer-heading h2 {
+  margin: 0;
+  color: var(--ink, #241d1b);
+  font: 700 clamp(42px, 6vw, 78px)/1.08 "Poppins", sans-serif;
+  letter-spacing: -3.5px;
+}
+
+.footer-heading h2 span {
+  color: var(--burgundy, #610709);
+}
+
+.footer-custom-copy {
+  margin: 22px 0 0;
+  color: var(--muted-ink, #71645d);
+  font: 400 13px/1.9 "Poppins", sans-serif;
+}
+
+/* CONTACT */
+
+.footer-contact-link {
+  flex-shrink: 0;
+  width: fit-content;
+  text-decoration: none;
+}
+
+@media (min-width: 901px) {
+  .footer-contact-link {
+    min-width: 220px;
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+}
+
+/* IDENTITY LINE */
+
+.footer-middle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 23px 0;
+  border-top: 1px solid rgba(97, 7, 9, 0.22);
+  border-bottom: 1px solid rgba(97, 7, 9, 0.22);
+}
+
+.footer-wordmark {
+  color: var(--ink, #241d1b);
+  font: 800 19px "Poppins", sans-serif;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.footer-wordmark span {
+  color: var(--burgundy, #610709);
+}
+
+.footer-positioning,
+.footer-email {
+  color: var(--muted-ink, #71645d);
+  font: 600 9px "Poppins", sans-serif;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.footer-email {
+  transition: color 250ms ease;
+}
+
+.footer-email:hover {
+  color: var(--burgundy, #610709);
+}
+
+/* BOTTOM NAVIGATION */
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 23px;
+}
+
+.footer-bottom > span,
+.footer-bottom nav a,
+.footer-back-top {
+  color: var(--muted-ink, #71645d);
+  font: 600 8px "Poppins", sans-serif;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.footer-bottom nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 19px;
+}
+
+.footer-bottom nav a,
+.footer-back-top {
+  transition: color 250ms ease;
+}
+
+.footer-bottom nav a:hover,
+.footer-back-top:hover {
+  color: var(--burgundy, #610709);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .footer-inner {
+    width: calc(100% - 70px);
+  }
+
+  .footer-main {
+    padding: 60px 0 55px;
+  }
+
+  .footer-heading h2 {
+    font-size: clamp(42px, 7vw, 65px);
+  }
+
+  .footer-bottom nav {
+    gap: 12px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 620px) {
+  .site-footer {
+    padding: 50px 0 25px;
+  }
+
+  .footer-inner {
+    width: calc(100% - 42px);
+  }
+
+  .footer-topline {
+    font-size: 7px;
+    letter-spacing: 1.2px;
+  }
+
+  .footer-main {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 32px;
+    padding: 55px 0 45px;
+  }
+
+  .footer-heading h2 {
+    font-size: clamp(39px, 10vw, 57px);
+    letter-spacing: -2.5px;
+  }
+
+  .footer-custom-copy {
+    font-size: 11px;
+  }
+
+  .footer-connect {
+    font-size: 10px;
+  }
+
+  .footer-middle {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .footer-bottom nav {
+    justify-content: flex-start;
+    gap: 13px 18px;
+  }
+
+  .footer-bottom > span,
+  .footer-bottom nav a,
+  .footer-back-top {
+    font-size: 7px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .footer-inner {
+    width: calc(100% - 32px);
+  }
+
+  .footer-heading h2 {
+    font-size: 38px;
+  }
+
+  .footer-bottom nav {
+    gap: 12px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-inner *,
+  .footer-inner *::before,
+  .footer-inner *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

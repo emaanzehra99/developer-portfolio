@@ -1,0 +1,30 @@
+
+.notebook-site {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.hero-placeholder {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  color: var(--pencil);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+
+.notebook-section {
+  min-height: 75vh;
+  padding: 100px clamp(25px, 8vw, 110px);
+  border-top: 1px dashed var(--pencil-line);
+  scroll-margin-top: 25px;
+}
+
+.notebook-section h2 {
+  font-family: "Permanent Marker", cursive;
+  font-size: clamp(35px, 5vw, 65px);
+  color: var(--burgundy);
+  transform: rotate(-1deg);
+}

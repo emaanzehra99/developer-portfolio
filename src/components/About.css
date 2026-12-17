@@ -1,0 +1,757 @@
+
+/* =========================================
+   ABOUT — NOTEBOOK PAGE
+========================================= */
+
+.about-section {
+  position: relative;
+  width: 100%;
+  padding: 110px 0 100px;
+  overflow: hidden;
+  color: var(--ink, #292322);
+}
+
+.about-page {
+  position: relative;
+  width: min(1120px, calc(100% - 110px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   SHARED HANDWRITING
+========================================= */
+
+.about-handwritten {
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-weight: 600;
+  color: var(--burgundy, #610709);
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.about-page-heading {
+  position: relative;
+  margin-bottom: 75px;
+}
+
+.about-page-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  color: var(--burgundy, #610709);
+}
+
+.about-label-star {
+  font-size: 15px;
+}
+
+.about-page-heading h2 {
+  margin: 20px 0 12px;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(40px, 6.5vw, 78px);
+  font-weight: 800;
+  line-height: 0.99;
+  letter-spacing: -0.075em;
+}
+
+.about-page-heading h2 span {
+  color: var(--burgundy, #610709);
+}
+
+.about-heading-note {
+  margin: 20px 0 0;
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--burgundy, #610709);
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.about-intro-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.75fr);
+  align-items: center;
+  gap: clamp(45px, 8vw, 110px);
+}
+
+.about-intro-copy {
+  position: relative;
+  max-width: 650px;
+}
+
+.about-hello {
+  display: inline-block;
+  margin-bottom: 7px;
+  font-size: 21px;
+  transform: rotate(-3deg);
+}
+
+.about-intro-copy h3 {
+  margin: 0 0 9px;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(45px, 6vw, 68px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+}
+
+.about-period {
+  color: var(--burgundy, #610709);
+}
+
+.about-role {
+  margin: 0 0 30px !important;
+  font-family: "Poppins", sans-serif;
+  font-size: 10px !important;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.9 !important;
+  color: var(--burgundy, #610709);
+}
+
+.about-role > span:first-child {
+  padding: 0 5px;
+}
+
+.about-role-divider {
+  opacity: 0.5;
+}
+
+.about-intro-copy > p:not(.about-role) {
+  max-width: 590px;
+  margin: 0 0 17px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--ink, #39302f);
+}
+
+.about-small-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 470px;
+  margin-top: 28px;
+  padding: 13px 15px;
+  border-left: 2px solid var(--burgundy, #610709);
+  background: rgba(155, 85, 85, 0.055);
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--burgundy, #610709);
+}
+
+.about-note-star {
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+/* =========================================
+   PINNED PHOTO
+========================================= */
+
+.about-photo-side {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 10px 30px;
+}
+
+.about-photo-frame {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 330px);
+  padding: 11px 11px 0;
+  background: #fffdf8;
+  box-shadow:
+    0 3px 7px rgba(39, 25, 22, 0.08),
+    0 17px 35px rgba(39, 25, 22, 0.14),
+    2px 5px 10px rgba(39, 25, 22, 0.07);
+  transform: rotate(3deg);
+  transform-origin: 50% 0%;
+  animation: about-photo-swing 1.3s ease-out both;
+  transition: transform 500ms cubic-bezier(.2, .75, .25, 1),
+              box-shadow 500ms ease;
+  z-index: 2;
+}
+
+.about-photo-frame:hover {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow:
+    0 5px 10px rgba(39, 25, 22, 0.08),
+    0 23px 45px rgba(39, 25, 22, 0.18);
+}
+
+.about-photo-tape {
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  width: 83px;
+  height: 29px;
+  z-index: 3;
+  transform: translateX(-50%) rotate(-5deg);
+  background: rgba(208, 174, 144, 0.66);
+  box-shadow: 0 2px 4px rgba(70, 48, 33, 0.08);
+  clip-path: polygon(3% 0, 100% 4%, 97% 100%, 0 94%);
+}
+
+.about-photo-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e9ded8;
+}
+
+.about-photo-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.about-photo-caption {
+  min-height: 49px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 5px;
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 16px;
+  color: #51413a;
+}
+
+.about-caption-heart {
+  color: var(--burgundy, #610709);
+  font-size: 23px;
+}
+
+.about-photo-side-note {
+  position: absolute;
+  right: -24px;
+  bottom: 6px;
+  font-size: 16px;
+  transform: rotate(-7deg);
+  z-index: 3;
+}
+
+.about-photo-star {
+  position: absolute;
+  top: 5px;
+  right: 4px;
+  z-index: 5;
+  color: var(--burgundy, #610709);
+  font-size: 30px;
+  pointer-events: none;
+  animation: about-doodle-breathe 5s ease-in-out infinite;
+}
+
+.about-photo-sparkle {
+  position: absolute;
+  width: 49px;
+  height: 49px;
+  left: -20px;
+  bottom: 60px;
+  z-index: 5;
+  stroke: var(--burgundy, #610709);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.about-photo-side-note {
+  display: inline-block;
+  transform: rotate(-2deg);
+}
+
+.about-photo-side-note::first-letter {
+  color: var(--burgundy);
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.about-divider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 105px 0 45px;
+}
+
+.about-divider > span:first-child,
+.about-divider > span:last-child {
+  height: 1px;
+  flex: 1;
+  background: rgba(97, 7, 9, 0.2);
+}
+
+.about-divider .about-handwritten {
+  flex-shrink: 0;
+  font-size: 19px;
+  transform: rotate(-2deg);
+}
+
+/* =========================================
+   PERSONALITY ENTRIES
+========================================= */
+
+.about-discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.about-entry {
+  position: relative;
+  min-height: 315px;
+  padding: 27px 23px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 350ms ease, box-shadow 350ms ease;
+}
+
+.about-entry:hover {
+  transform: translateY(-6px) rotate(-0.5deg);
+  box-shadow: 0 13px 27px rgba(45, 29, 25, 0.08);
+}
+
+.about-entry-rose {
+  background: #f0e1dc;
+  color: #4c302d;
+  transform: rotate(-1deg);
+}
+
+.about-entry-paper {
+  background: #f0ebdf;
+  color: #41382e;
+  transform: rotate(0.7deg);
+}
+
+.about-entry-green {
+  background: #e8eae2;
+  color: #3d453a;
+  transform: rotate(-0.5deg);
+}
+
+.about-entry-number {
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  opacity: 0.7;
+}
+
+.about-entry-doodle {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  font-size: 24px;
+  color: var(--burgundy, #610709);
+}
+
+.about-entry h3 {
+  margin: 35px 0 16px;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.055em;
+}
+
+.about-entry p {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  line-height: 1.9;
+  opacity: 0.9;
+}
+
+.about-entry-aside {
+  margin-top: auto;
+  padding-top: 21px;
+  font-size: 14px;
+  line-height: 1.5;
+  transform: rotate(-2deg);
+}
+
+/* =========================================
+   THE BIGGER PICTURE
+========================================= */
+
+.about-future {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+  margin-top: 105px;
+  padding: 55px 48px;
+  border-top: 1px solid rgba(97, 7, 9, 0.2);
+  border-bottom: 1px solid rgba(97, 7, 9, 0.2);
+}
+
+.about-future-heading h3 {
+  margin: 20px 0 0;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(30px, 4vw, 47px);
+  line-height: 1.13;
+  font-weight: 750;
+  letter-spacing: -0.065em;
+}
+
+.about-future-heading h3 span {
+  color: var(--burgundy, #610709);
+}
+
+.about-future-copy p {
+  margin: 0 0 15px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.about-future-signoff {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 19px;
+  transform: rotate(-2deg);
+}
+
+.about-future-star {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  font-size: 22px;
+  color: var(--burgundy, #610709);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.about-page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 30px;
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--burgundy, #610709);
+}
+
+.about-page-footer .about-handwritten {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes about-photo-swing {
+  0% {
+    opacity: 0;
+    transform: rotate(-8deg) translateY(-20px);
+  }
+
+  65% {
+    opacity: 1;
+    transform: rotate(5deg) translateY(3px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: rotate(3deg) translateY(0);
+  }
+}
+
+@keyframes about-doodle-breathe {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(9deg) scale(1.08);
+  }
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+[data-theme="dark"] .about-section {
+  color: #f1e9e1;
+}
+
+[data-theme="dark"] .about-intro-copy > p:not(.about-role),
+[data-theme="dark"] .about-future-copy p {
+  color: #e1d5ce;
+}
+
+[data-theme="dark"] .about-entry-rose {
+  background: #4a3030;
+  color: #f2e5df;
+}
+
+[data-theme="dark"] .about-entry-paper {
+  background: #39342e;
+  color: #f0e8dd;
+}
+
+[data-theme="dark"] .about-entry-green {
+  background: #303a32;
+  color: #e7eee4;
+}
+
+[data-theme="dark"] .about-photo-frame {
+  background: #f8f3eb;
+}
+
+[data-theme="dark"] .about-small-note {
+  background: rgba(220, 170, 160, 0.08);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .about-section {
+    padding: 90px 0 80px;
+  }
+
+  .about-page {
+    width: min(100% - 75px, 760px);
+  }
+
+  .about-intro-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(230px, 0.8fr);
+    gap: 35px;
+  }
+
+  .about-photo-frame {
+    width: min(100%, 285px);
+  }
+
+  .about-photo-side-note {
+    right: -10px;
+  }
+
+  .about-discovery-grid {
+    gap: 12px;
+  }
+
+  .about-entry {
+    min-height: 335px;
+    padding: 22px 17px;
+  }
+
+  .about-entry h3 {
+    font-size: 20px;
+  }
+
+  .about-entry p {
+    font-size: 11px;
+  }
+
+  .about-future {
+    gap: 30px;
+    padding: 45px 25px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  .about-section {
+    padding: 75px 0 65px;
+  }
+
+  .about-page {
+    width: calc(100% - 42px);
+  }
+
+  .about-page-heading {
+    margin-bottom: 50px;
+  }
+
+  .about-page-heading h2 {
+    font-size: clamp(39px, 10vw, 58px);
+  }
+
+  .about-page-label {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .about-heading-note {
+    font-size: 15px;
+  }
+
+  .about-intro-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-intro-copy {
+    order: 1;
+  }
+
+  .about-photo-side {
+    order: 0;
+    width: 100%;
+    padding: 25px 20px 45px;
+  }
+
+  .about-photo-frame {
+    width: min(76%, 290px);
+  }
+
+  .about-photo-side-note {
+    right: 1%;
+    bottom: 18px;
+  }
+
+  .about-photo-star {
+    right: 9%;
+    top: 8px;
+  }
+
+  .about-photo-sparkle {
+    left: 8%;
+    bottom: 65px;
+  }
+
+  .about-intro-copy h3 {
+    font-size: 48px;
+  }
+
+  .about-role {
+    font-size: 9px !important;
+    margin-bottom: 22px !important;
+  }
+
+  .about-intro-copy > p:not(.about-role) {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .about-divider {
+    margin: 70px 0 30px;
+    gap: 11px;
+  }
+
+  .about-divider .about-handwritten {
+    font-size: 15px;
+  }
+
+  .about-discovery-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .about-entry {
+    min-height: 0;
+    padding: 25px 24px;
+  }
+
+  .about-entry h3 {
+    margin-top: 28px;
+    font-size: 25px;
+  }
+
+  .about-entry p {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .about-entry-aside {
+    padding-top: 20px;
+  }
+
+  .about-future {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 70px;
+    padding: 38px 8px;
+  }
+
+  .about-future-heading h3 {
+    font-size: 36px;
+  }
+
+  .about-future-copy p {
+    font-size: 12px;
+  }
+
+  .about-page-footer {
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .about-page {
+    width: calc(100% - 32px);
+  }
+
+  .about-page-heading h2 {
+    font-size: 37px;
+  }
+
+  .about-photo-frame {
+    width: 82%;
+  }
+
+  .about-intro-copy h3 {
+    font-size: 43px;
+  }
+
+  .about-role {
+    font-size: 8px !important;
+  }
+
+  .about-entry {
+    padding: 22px 19px;
+  }
+
+  .about-page-footer {
+    gap: 7px;
+    font-size: 7px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-photo-frame,
+  .about-photo-star,
+  .about-entry {
+    animation: none !important;
+    transition: none !important;
+  }
+}

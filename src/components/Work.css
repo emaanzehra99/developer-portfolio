@@ -1,0 +1,828 @@
+
+/* =========================================
+   MY WORK — THE DESIGNER'S PROJECT JOURNAL
+========================================= */
+
+.work-section {
+  position: relative;
+  width: 100%;
+  padding: 115px 0 95px;
+  color: var(--ink, #211c1a);
+  background: transparent;
+  overflow: visible;
+}
+
+.work-paper {
+  width: min(100% - 110px, 1280px);
+  margin: 0 auto;
+}
+
+/* =========================================
+   OPENING PAGE
+========================================= */
+
+.work-heading {
+  position: relative;
+  margin-bottom: 65px;
+}
+
+.work-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 30px;
+  color: var(--burgundy, #610709);
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.work-eyebrow-star {
+  display: inline-block;
+  font-size: 17px;
+  animation: journalStar 7s ease-in-out infinite;
+}
+
+@keyframes journalStar {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(45deg);
+  }
+}
+
+.work-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 35px;
+}
+
+.work-title-row h2 {
+  margin: 0;
+  color: var(--ink, #211c1a);
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(66px, 10vw, 126px);
+  font-weight: 800;
+  line-height: 0.83;
+  letter-spacing: -0.085em;
+}
+
+.work-title-row h2 span {
+  color: var(--burgundy, #610709);
+}
+
+.work-heading-note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 190px;
+  margin: 0 35px 12px 0;
+  transform: rotate(-3deg);
+}
+
+.heading-note-line {
+  width: 65px;
+  height: 1px;
+  margin-bottom: 13px;
+  background: var(--burgundy, #610709);
+}
+
+.work-heading-note p {
+  margin: 0;
+  color: var(--burgundy, #610709);
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.heading-note-signature {
+  align-self: flex-end;
+  margin-top: 8px;
+  color: #8b746b;
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 15px;
+}
+
+.work-heading-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 35px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(97, 7, 9, 0.45);
+  border-bottom: 1px solid rgba(97, 7, 9, 0.45);
+  color: var(--burgundy, #610709);
+  font-family: "Poppins", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   COLLECTION INTRO
+========================================= */
+
+.work-collection-intro {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 55px;
+}
+
+.collection-index,
+.collection-count {
+  color: var(--burgundy, #610709);
+  font-family: "Poppins", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.collection-count {
+  text-align: right;
+}
+
+.work-collection-intro p {
+  margin: 0;
+  color: #786960;
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 19px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* =========================================
+   PROJECT SPREAD GRID
+========================================= */
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 34px;
+  row-gap: 90px;
+  align-items: start;
+}
+
+.project-spread {
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 850ms ease,
+    transform 900ms cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--project-index, 0) * 65ms);
+}
+
+.project-spread.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Individual editorial placements */
+
+.project-spread--wide {
+  grid-column: span 8;
+}
+
+.project-spread--tall {
+  grid-column: span 4;
+}
+
+.project-spread--half {
+  grid-column: span 6;
+}
+
+.project-spread:nth-child(2) {
+  margin-top: 115px;
+}
+
+.project-spread:nth-child(3) {
+  margin-top: 5px;
+}
+
+.project-spread:nth-child(4) {
+  margin-top: 100px;
+}
+
+.project-spread:nth-child(5) {
+  margin-top: 15px;
+}
+
+.project-spread:nth-child(6) {
+  margin-top: 105px;
+}
+
+.project-spread:nth-child(7) {
+  margin-top: 5px;
+}
+
+.project-spread:nth-child(8) {
+  margin-top: 100px;
+}
+
+/* =========================================
+   PROJECT ARTWORK
+========================================= */
+
+.project-artwork {
+  position: relative;
+  display: block;
+  padding: 12px;
+  color: inherit;
+  text-decoration: none;
+  outline-offset: 7px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.artwork-mat {
+  position: relative;
+  isolation: isolate;
+  padding: 10px;
+  background: #f8f4ed;
+  border: 1px solid rgba(97, 7, 9, 0.2);
+  box-shadow:
+    0 2px 4px rgba(43, 29, 23, 0.035),
+    0 10px 25px rgba(43, 29, 23, 0.055);
+  transition:
+    transform 700ms cubic-bezier(.2, .75, .25, 1),
+    box-shadow 700ms ease,
+    border-color 500ms ease;
+}
+
+.artwork-mat::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 7px -7px -7px 7px;
+  border: 1px solid rgba(97, 7, 9, 0.15);
+  background: rgba(229, 217, 203, 0.45);
+  transition: transform 700ms cubic-bezier(.2, .75, .25, 1);
+}
+
+.artwork-image {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 1.42 / 1;
+  overflow: hidden;
+  background: #e9e0d5;
+}
+
+.project-spread--wide .artwork-image {
+  aspect-ratio: 1.62 / 1;
+}
+
+.project-spread--tall .artwork-image {
+  aspect-ratio: 0.91 / 1;
+}
+
+.project-spread--half .artwork-image {
+  aspect-ratio: 1.38 / 1;
+}
+
+.artwork-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition:
+    transform 900ms cubic-bezier(.2, .7, .2, 1),
+    filter 700ms ease;
+}
+
+/* Small editorial index in the frame */
+
+.artwork-mat::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 17px;
+  width: 35px;
+  height: 1px;
+  background: var(--burgundy, #610709);
+  opacity: 0.65;
+}
+
+.artwork-open {
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 11px 14px;
+  background: rgba(247, 242, 233, 0.96);
+  color: var(--burgundy, #610709);
+  font-family: "Poppins", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 400ms ease,
+    transform 450ms cubic-bezier(.2, .7, .2, 1);
+}
+
+.artwork-open-arrow {
+  font-size: 15px;
+}
+
+/* =========================================
+   PROJECT CAPTIONS
+========================================= */
+
+.project-caption {
+  padding: 20px 12px 0;
+}
+
+.project-caption-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(97, 7, 9, 0.23);
+}
+
+.project-reference,
+.project-category {
+  color: var(--burgundy, #610709);
+  font-family: "Poppins", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.project-category {
+  text-align: right;
+  opacity: 0.75;
+}
+
+.project-caption-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding-top: 15px;
+}
+
+.project-name-wrap {
+  min-width: 0;
+}
+
+.project-name-wrap h3 {
+  margin: 0;
+  color: var(--ink, #211c1a);
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(20px, 2.2vw, 29px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+  transition: color 350ms ease;
+}
+
+.project-detail {
+  display: inline-block;
+  margin-top: 7px;
+  color: #8a6e64;
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 16px;
+  line-height: 1.3;
+  transform: rotate(-1deg);
+}
+
+.project-arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(97, 7, 9, 0.35);
+  border-radius: 50%;
+  color: var(--burgundy, #610709);
+  font-size: 17px;
+  text-decoration: none;
+  transition:
+    color 350ms ease,
+    background 350ms ease,
+    transform 350ms ease;
+}
+
+.project-caption-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.project-caption-bottom p {
+  max-width: 390px;
+  margin: 0;
+  color: #776a62;
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.project-caption-bottom > span {
+  flex-shrink: 0;
+  color: var(--burgundy, #610709);
+  font-family: "Poppins", sans-serif;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-align: right;
+}
+
+/* =========================================
+   HOVER — RESTRAINED AND TACTILE
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .project-artwork:hover .artwork-mat {
+    transform: translateY(-5px) rotate(-0.35deg);
+    border-color: rgba(97, 7, 9, 0.42);
+    box-shadow:
+      0 5px 12px rgba(43, 29, 23, 0.05),
+      0 20px 38px rgba(43, 29, 23, 0.12);
+  }
+
+  .project-artwork:hover .artwork-mat::before {
+    transform: translate(4px, 4px);
+  }
+
+  .project-artwork:hover .artwork-image img {
+    transform: scale(1.018);
+  }
+
+  .project-artwork:hover .artwork-open {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .project-spread:hover .project-name-wrap h3 {
+    color: var(--burgundy, #610709);
+  }
+
+  .project-arrow:hover {
+    color: #fff8f0;
+    background: var(--burgundy, #610709);
+    transform: rotate(45deg);
+  }
+}
+
+.project-artwork:focus-visible .artwork-mat {
+  outline: 2px solid var(--burgundy, #610709);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.work-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 100px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(97, 7, 9, 0.35);
+  color: rgba(97, 7, 9, 0.75);
+  font-family: "Poppins", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 950px) {
+  .work-paper {
+    width: calc(100% - 70px);
+  }
+
+  .work-grid {
+    column-gap: 22px;
+    row-gap: 65px;
+  }
+
+  .project-spread--wide {
+    grid-column: span 7;
+  }
+
+  .project-spread--tall {
+    grid-column: span 5;
+  }
+
+  .project-spread--half {
+    grid-column: span 6;
+  }
+
+  .project-spread:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .project-spread:nth-child(2),
+  .project-spread:nth-child(4),
+  .project-spread:nth-child(6),
+  .project-spread:nth-child(8) {
+    margin-top: 65px;
+  }
+
+  .project-spread--tall .artwork-image {
+    aspect-ratio: 1.05 / 1;
+  }
+
+  .project-caption-bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .project-caption-bottom > span {
+    text-align: left;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .work-section {
+    padding: 78px 0 65px;
+  }
+
+  .work-paper {
+    width: calc(100% - 38px);
+  }
+
+  .work-heading {
+    margin-bottom: 45px;
+  }
+
+  .work-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+    margin-bottom: 25px;
+  }
+
+  .work-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .work-title-row h2 {
+    font-size: clamp(2.8rem, 5.2vw, 4.5rem);
+  }
+
+  .work-heading-note {
+    align-self: flex-end;
+    min-width: 150px;
+    margin: 0 8px 0 0;
+  }
+
+  .work-heading-note p {
+    font-size: 18px;
+  }
+
+  .work-heading-bottom {
+    margin-top: 28px;
+    font-size: 7px;
+    letter-spacing: 0.9px;
+  }
+
+  .work-collection-intro {
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+    margin-bottom: 38px;
+  }
+
+  .work-collection-intro p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 17px;
+    text-align: left;
+  }
+
+  .collection-count {
+    text-align: right;
+  }
+
+  .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 48px;
+  }
+
+  .project-spread,
+  .project-spread--wide,
+  .project-spread--tall,
+  .project-spread--half {
+    grid-column: 1 / -1;
+    margin-top: 0 !important;
+  }
+
+  .project-artwork {
+    padding: 8px;
+  }
+
+  .artwork-mat {
+    padding: 7px;
+  }
+
+  .artwork-image,
+  .project-spread--wide .artwork-image,
+  .project-spread--tall .artwork-image,
+  .project-spread--half .artwork-image {
+    aspect-ratio: 1.35 / 1;
+  }
+
+  .artwork-open {
+    opacity: 1;
+    transform: none;
+    right: 12px;
+    bottom: 12px;
+    padding: 9px 11px;
+    font-size: 7px;
+  }
+
+  .project-caption {
+    padding: 16px 8px 0;
+  }
+
+  .project-caption-top {
+    padding-bottom: 10px;
+  }
+
+  .project-reference,
+  .project-category {
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+
+  .project-name-wrap h3 {
+    font-size: clamp(20px, 6vw, 26px);
+  }
+
+  .project-detail {
+    font-size: 15px;
+  }
+
+  .project-caption-bottom {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .project-caption-bottom p {
+    font-size: 9px;
+  }
+
+  .project-caption-bottom > span {
+    max-width: 125px;
+    font-size: 6px;
+    text-align: right;
+  }
+
+  .work-footer {
+    margin-top: 65px;
+    font-size: 6px;
+    letter-spacing: 0.8px;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .work-paper {
+    width: calc(100% - 30px);
+  }
+
+  .work-title-row h2 {
+    font-size: 59px;
+  }
+
+  .work-heading-bottom {
+    font-size: 6px;
+  }
+
+  .project-caption-bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .project-caption-bottom > span {
+    max-width: none;
+    text-align: left;
+  }
+
+  .work-footer {
+    font-size: 5.5px;
+  }
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+[data-theme="dark"] .work-title-row h2 {
+  color: #f4ede4;
+}
+
+[data-theme="dark"] .work-heading-note p,
+[data-theme="dark"] .work-heading-note,
+[data-theme="dark"] .work-eyebrow,
+[data-theme="dark"] .work-heading-bottom,
+[data-theme="dark"] .collection-index,
+[data-theme="dark"] .collection-count,
+[data-theme="dark"] .project-reference,
+[data-theme="dark"] .project-category,
+[data-theme="dark"] .project-arrow,
+[data-theme="dark"] .project-caption-bottom > span {
+  color: #e2aaa0;
+}
+
+[data-theme="dark"] .work-collection-intro p,
+[data-theme="dark"] .project-caption-bottom p {
+  color: #c5b5aa;
+}
+
+[data-theme="dark"] .artwork-mat {
+  background: #332a27;
+  border-color: rgba(220, 170, 160, 0.22);
+}
+
+[data-theme="dark"] .artwork-mat::before {
+  background: rgba(95, 66, 57, 0.35);
+  border-color: rgba(220, 170, 160, 0.18);
+}
+
+[data-theme="dark"] .artwork-image {
+  background: #292321;
+}
+
+[data-theme="dark"] .project-name-wrap h3 {
+  color: #f4ede4;
+}
+
+[data-theme="dark"] .project-detail {
+  color: #d4aaa0;
+}
+
+[data-theme="dark"] .project-caption-top {
+  border-bottom-color: rgba(220, 170, 160, 0.25);
+}
+
+[data-theme="dark"] .project-arrow {
+  border-color: rgba(220, 170, 160, 0.35);
+}
+
+[data-theme="dark"] .artwork-open {
+  background: rgba(43, 33, 30, 0.96);
+  color: #f4d9d0;
+}
+
+[data-theme="dark"] .work-footer {
+  color: #d4aaa0;
+  border-top-color: rgba(220, 170, 160, 0.3);
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .work-eyebrow-star {
+    animation: none;
+  }
+
+  .project-spread {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .artwork-mat,
+  .artwork-mat::before,
+  .artwork-image img,
+  .artwork-open,
+  .project-name-wrap h3,
+  .project-arrow {
+    transition: none;
+  }
+}

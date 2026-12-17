@@ -1,0 +1,721 @@
+.clients-section {
+    position: relative;
+    width: 100%;
+    padding: 110px 0 90px;
+    overflow: hidden;
+    background: var(--paper, #f8f3e9);
+    color: var(--ink, #241d1b);
+}
+
+.clients-inner {
+    width: min(100% - 110px, 1280px);
+    margin: 0 auto;
+    position: relative;
+}
+
+/* ------------------------------
+   HEADING
+------------------------------ */
+
+.clients-heading {
+    position: relative;
+    max-width: 720px;
+    margin-bottom: 75px;
+}
+
+.clients-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--burgundy, #610709);
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.clients-eyebrow span {
+    font-size: 17px;
+    animation: testimonialDoodleBreath 5s ease-in-out infinite;
+}
+
+.clients-heading h2 {
+    margin: 0;
+    color: var(--ink, #241d1b);
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(54px, 8vw, 105px);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -5px;
+}
+
+.clients-heading h2 span {
+    color: var(--burgundy, #610709);
+}
+
+.clients-heading p {
+    margin: 25px 0 0;
+    color: var(--muted-ink, #71645d);
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.clients-heading-doodle {
+    position: absolute;
+    left: clamp(240px, 48vw, 520px);
+    bottom: 0;
+    color: var(--burgundy, #610709);
+    font-family: "Edu VIC WA NT Hand", cursive;
+    font-size: clamp(38px, 6vw, 75px);
+    line-height: 1;
+    transform: rotate(12deg);
+    animation: testimonialDoodleBreath 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* ------------------------------
+   TESTIMONIAL WALL
+------------------------------ */
+
+.testimonials-wall {
+    position: relative;
+    padding: 35px 25px 25px;
+    margin: 0 -5px;
+}
+
+.testimonials-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    gap: 38px 30px;
+}
+
+/* ------------------------------
+   INDIVIDUAL PAPER NOTES
+------------------------------ */
+
+.testimonial-card {
+    position: relative;
+    min-width: 0;
+    outline: none;
+    animation: testimonialFloat 8s ease-in-out infinite;
+    animation-delay: calc(var(--testimonial-index) * -1.3s);
+    transition: transform 500ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.testimonial-paper {
+    position: relative;
+    min-height: 225px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px 25px 22px;
+    overflow: hidden;
+    box-shadow:
+        0 5px 12px rgba(48, 30, 24, 0.07),
+        0 18px 35px rgba(48, 30, 24, 0.045);
+    transition:
+        box-shadow 500ms ease,
+        background 400ms ease;
+}
+
+.testimonial-qaseem {
+    grid-column: 1 / 8;
+    transform: rotate(-1.5deg);
+}
+
+.testimonial-qaseem .testimonial-paper {
+    background: #fffdf7;
+    min-height: 275px;
+}
+
+.testimonial-tomas {
+    grid-column: 9 / 13;
+    margin-top: 45px;
+    transform: rotate(2.5deg);
+}
+
+.testimonial-tomas .testimonial-paper {
+    background: #ead1cd;
+    min-height: 230px;
+}
+
+.testimonial-miracle {
+    grid-column: 2 / 7;
+    margin-top: 5px;
+    transform: rotate(1.7deg);
+}
+
+.testimonial-miracle .testimonial-paper {
+    background: #f0e5d1;
+    min-height: 245px;
+}
+
+.testimonial-hira {
+    grid-column: 8 / 13;
+    margin-top: 55px;
+    transform: rotate(-2deg);
+}
+
+.testimonial-hira .testimonial-paper {
+    background: #fffdf7;
+    min-height: 220px;
+}
+
+.testimonial-richard {
+    grid-column: 3 / 11;
+    margin-top: 5px;
+    transform: rotate(-0.8deg);
+}
+
+.testimonial-richard .testimonial-paper {
+    background: #ead1cd;
+    min-height: 235px;
+}
+
+/* ------------------------------
+   PAPER DETAILS
+------------------------------ */
+
+.testimonial-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.testimonial-number {
+    color: #8d776b;
+    font-family: "Poppins", sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+}
+
+.testimonial-doodle {
+    color: var(--burgundy, #610709);
+    font-family: "Edu VIC WA NT Hand", cursive;
+    font-size: 27px;
+    animation: testimonialDoodleBreath 5s ease-in-out infinite;
+}
+
+.testimonial-quote {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #332723;
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(16px, 1.7vw, 23px);
+    font-weight: 500;
+    line-height: 1.65;
+    letter-spacing: -0.5px;
+}
+
+.testimonial-richard .testimonial-quote,
+.testimonial-qaseem .testimonial-quote {
+    font-size: clamp(17px, 1.8vw, 24px);
+}
+
+.quote-highlight {
+    position: relative;
+    z-index: 0;
+    display: inline;
+    color: var(--burgundy, #610709);
+    font-weight: 700;
+    background-image: linear-gradient(transparent 62%,
+            rgba(183, 111, 111, 0.27) 62%);
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    transition: background-size 700ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.testimonial-card:hover .quote-highlight,
+.testimonial-card:focus-visible .quote-highlight {
+    background-size: 100% 100%;
+}
+
+.testimonial-fire {
+    display: inline-block;
+    color: var(--burgundy, #610709);
+    font-weight: 800;
+    letter-spacing: -1px;
+    transform: rotate(-2deg);
+}
+
+.testimonial-bottom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.testimonial-author-line {
+    width: 32px;
+    height: 1px;
+    background: var(--burgundy, #610709);
+}
+
+.testimonial-author {
+    color: var(--burgundy, #610709);
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.testimonial-corner {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 25px;
+    height: 25px;
+    background: linear-gradient(135deg,
+            transparent 50%,
+            rgba(97, 7, 9, 0.09) 50%);
+}
+
+/* ------------------------------
+   HOVER INTERACTION
+------------------------------ */
+
+.testimonial-card:hover,
+.testimonial-card:focus-visible {
+    z-index: 5;
+    animation-play-state: paused;
+}
+
+.testimonial-qaseem:hover,
+.testimonial-qaseem:focus-visible {
+    transform: rotate(0deg) translateY(-9px) scale(1.015);
+}
+
+.testimonial-tomas:hover,
+.testimonial-tomas:focus-visible {
+    transform: rotate(0deg) translateY(-9px) scale(1.035);
+}
+
+.testimonial-miracle:hover,
+.testimonial-miracle:focus-visible {
+    transform: rotate(0deg) translateY(-9px) scale(1.025);
+}
+
+.testimonial-hira:hover,
+.testimonial-hira:focus-visible {
+    transform: rotate(0deg) translateY(-9px) scale(1.035);
+}
+
+.testimonial-richard:hover,
+.testimonial-richard:focus-visible {
+    transform: rotate(0deg) translateY(-9px) scale(1.02);
+}
+
+.testimonial-card:hover .testimonial-paper,
+.testimonial-card:focus-visible .testimonial-paper {
+    box-shadow:
+        0 12px 20px rgba(48, 30, 24, 0.10),
+        0 28px 55px rgba(48, 30, 24, 0.10);
+}
+
+/* ------------------------------
+   FLOATING WALL DOODLES
+------------------------------ */
+
+.testimonial-wall-doodle {
+    position: absolute;
+    z-index: 1;
+    color: var(--burgundy, #610709);
+    font-family: "Edu VIC WA NT Hand", cursive;
+    pointer-events: none;
+    animation: testimonialDoodleBreath 6s ease-in-out infinite;
+}
+
+.wall-doodle-a {
+    top: 3%;
+    right: 4%;
+    font-size: 35px;
+}
+
+.wall-doodle-b {
+    top: 48%;
+    left: -1%;
+    font-size: 29px;
+    animation-delay: -2s;
+}
+
+.wall-doodle-c {
+    right: 4%;
+    bottom: 7%;
+    font-size: 43px;
+    transform: rotate(-15deg);
+    animation-delay: -3s;
+}
+
+.testimonials-wall-caption {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 55px;
+    color: var(--muted-ink, #71645d);
+    font-family: "Poppins", sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+/* ------------------------------
+   FOOTER
+------------------------------ */
+
+.clients-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 85px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(97, 7, 9, 0.2);
+    color: var(--muted-ink, #71645d);
+    font-family: "Poppins", sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* ------------------------------
+   ANIMATIONS
+------------------------------ */
+
+@keyframes testimonialFloat {
+
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -7px;
+    }
+}
+
+@keyframes testimonialDoodleBreath {
+
+    0%,
+    100% {
+        opacity: 0.65;
+        scale: 1;
+    }
+
+    50% {
+        opacity: 1;
+        scale: 1.12;
+    }
+}
+
+/* ------------------------------
+   TABLET
+------------------------------ */
+
+@media (max-width: 900px) {
+    .clients-inner {
+        width: min(100% - 70px, 760px);
+    }
+
+    .clients-section {
+        padding: 90px 0 75px;
+    }
+
+    .clients-heading {
+        margin-bottom: 55px;
+    }
+
+    .testimonials-wall {
+        padding: 25px 10px;
+    }
+
+    .testimonials-grid {
+        gap: 28px 20px;
+    }
+
+    .testimonial-qaseem {
+        grid-column: 1 / 8;
+    }
+
+    .testimonial-tomas {
+        grid-column: 9 / 13;
+        margin-top: 30px;
+    }
+
+    .testimonial-miracle {
+        grid-column: 1 / 7;
+    }
+
+    .testimonial-hira {
+        grid-column: 8 / 13;
+        margin-top: 35px;
+    }
+
+    .testimonial-richard {
+        grid-column: 2 / 12;
+    }
+
+    .testimonial-paper {
+        padding: 22px 20px;
+    }
+
+    .testimonial-quote {
+        font-size: 17px;
+    }
+}
+
+/* ------------------------------
+   MOBILE
+------------------------------ */
+
+@media (max-width: 620px) {
+    .clients-section {
+        padding: 75px 0 60px;
+    }
+
+    .clients-inner {
+        width: calc(100% - 42px);
+    }
+
+    .clients-heading {
+        margin-bottom: 35px;
+    }
+
+    .clients-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+        gap: 7px;
+    }
+
+    .clients-heading h2 {
+        font-size: clamp(49px, 13vw, 75px);
+        letter-spacing: -3px;
+    }
+
+    .clients-heading p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .clients-desktop-break {
+        display: none;
+    }
+
+    .clients-heading-doodle {
+        left: auto;
+        right: 2px;
+        bottom: -12px;
+        font-size: clamp(36px, 10vw, 48px);
+        transform: rotate(12deg);
+    }
+
+    .testimonials-wall {
+        padding: 20px 5px;
+        margin: 0;
+    }
+
+    .testimonials-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .testimonial-card {
+        width: 91%;
+        margin: 0;
+        animation: none;
+    }
+
+    .testimonial-card:nth-child(even) {
+        align-self: flex-end;
+    }
+
+    .testimonial-card:nth-child(odd) {
+        align-self: flex-start;
+    }
+
+    .testimonial-paper,
+    .testimonial-qaseem .testimonial-paper,
+    .testimonial-tomas .testimonial-paper,
+    .testimonial-miracle .testimonial-paper,
+    .testimonial-hira .testimonial-paper,
+    .testimonial-richard .testimonial-paper {
+        min-height: 0;
+        padding: 22px 20px;
+    }
+
+    .testimonial-quote,
+    .testimonial-qaseem .testimonial-quote,
+    .testimonial-richard .testimonial-quote {
+        font-size: clamp(16px, 4.4vw, 20px);
+        line-height: 1.65;
+    }
+
+    .testimonial-top {
+        margin-bottom: 17px;
+    }
+
+    .testimonial-bottom {
+        margin-top: 22px;
+    }
+
+    .testimonial-wall-doodle {
+        font-size: 25px;
+    }
+
+    .wall-doodle-a {
+        top: -5px;
+        right: 0;
+    }
+
+    .wall-doodle-b {
+        left: -5px;
+        top: 45%;
+    }
+
+    .wall-doodle-c {
+        right: 0;
+        bottom: 10%;
+    }
+
+    .testimonials-wall-caption {
+        padding-top: 35px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .clients-footer {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 55px;
+        font-size: 8px;
+    }
+}
+
+/* ------------------------------
+   SMALL MOBILE
+------------------------------ */
+
+@media (max-width: 380px) {
+    .clients-inner {
+        width: calc(100% - 32px);
+    }
+
+    .clients-heading h2 {
+        font-size: 48px;
+    }
+
+    .testimonial-card {
+        width: 95%;
+    }
+
+    .testimonial-paper {
+        padding: 19px 17px;
+    }
+
+    .testimonial-number {
+        font-size: 8px;
+    }
+
+    .testimonial-quote {
+        font-size: 15px;
+    }
+
+    .testimonials-wall-caption {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .clients-heading-doodle {
+        right: 0;
+        bottom: -16px;
+        font-size: 34px;
+    }
+}
+
+/* ------------------------------
+   DARK MODE
+------------------------------ */
+
+[data-theme="dark"] .clients-section {
+    background: var(--paper, #211d1c);
+    color: var(--ink, #f4ece4);
+}
+
+[data-theme="dark"] .clients-heading h2 {
+    color: var(--ink, #f4ece4);
+}
+
+[data-theme="dark"] .testimonial-qaseem .testimonial-paper,
+[data-theme="dark"] .testimonial-hira .testimonial-paper {
+    background: #39302d;
+}
+
+[data-theme="dark"] .testimonial-tomas .testimonial-paper,
+[data-theme="dark"] .testimonial-richard .testimonial-paper {
+    background: #493332;
+}
+
+[data-theme="dark"] .testimonial-miracle .testimonial-paper {
+    background: #40382e;
+}
+
+[data-theme="dark"] .testimonial-quote {
+    color: #f4eae1;
+}
+
+[data-theme="dark"] .testimonial-number {
+    color: #c4a99b;
+}
+
+[data-theme="dark"] .testimonial-author {
+    color: #e7a9a3;
+}
+
+[data-theme="dark"] .testimonial-corner {
+    background: linear-gradient(135deg,
+            transparent 50%,
+            rgba(255, 255, 255, 0.08) 50%);
+}
+
+/* ------------------------------
+   TOUCH + REDUCED MOTION
+------------------------------ */
+
+@media (hover: none) {
+    .testimonial-card {
+        animation: none;
+    }
+
+    .quote-highlight {
+        background-size: 100% 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .testimonial-card,
+    .testimonial-doodle,
+    .testimonial-wall-doodle,
+    .clients-heading-doodle,
+    .clients-eyebrow span {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.clients-section {
+  background: transparent;
+}
